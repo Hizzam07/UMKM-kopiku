@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tentang kami - Kopi Nusantara</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <h1>Kopi Nusantara</h1>
+        <nav>
+            <ul>
+                <li><a href="indexkopi.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Hubungi kami</h2>
+        <p style="text-align: center;">
+            Silakan isi formulir berikut untuk menghubungi tim kopi Nusantara:
+        </p>
+
+        <form id="formkontak" method="post">
+
+            <label for="nama">Nama:</label><br>
+            <input type="text" id="nama" name="nama" placeholder="Masukan nama anda" required />
+            <span class="error" id="errorNama"></span><br><br>
+
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" placeholder="contoh@gmail.com" required />
+            <span class="error" id="errorEmail"></span><br><br>
+
+            <label for="jk">Jenis kelamin:</label><br>
+            <select id="jk" name="jk">
+                <option value="">-- Pilih --</option>
+                <option value="Laki-laki">Laki laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select><br><br>
+
+            <label for="kategori">Kategori pesan:</label><br>
+            <select id="kategori" name="kategori">
+                <option value="">-- Pilih kategori --</option>
+                <option value="Umum">Umum</option>
+                <option value="Produk">Produk</option>
+                <option value="Kerjasama">Kerja sama</option>
+            </select>
+            <span class="error" id="errorKategori"></span><br><br>
+
+            <label for="tanggal">Tanggal pengiriman</label><br>
+            <input type="date" id="tanggal" name="tanggal" required /><br><br>
+
+            <label for="pesan">Pesan</label><br>
+            <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
+            <span class="error" id="errorPesan"></span><br><br>
+
+            <label for="telepon">Nomor telepon:</label><br>
+            <input type="tel" id="telepon" name="telepon"><br><br>
+
+            <label for="file">Pilih file</label><br>
+            <input type="file" id="file" name="file" /><br><br>
+
+            <input type="checkbox" id="langganan" name="langganan" value="ya">
+            <label for="langganan">Saya ingin menerima newsletter</label><br><br>
+
+            <button type="submit">Kirim</button><br><br>
+            <button type="reset">Bersihkan</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Kopi Nusantara</p>
+    </footer>
+
+<script>
+
+document.getElementById("formkontak").addEventListener("submit", function(event) {
+
+    let valid = true;
+
+    // Validasi Nama
+    const nama = document.getElementById("nama");
+    const errorNama = document.getElementById("errorNama");
+    if (nama.value.trim() === "") {
+        errorNama.textContent = "Nama wajib diisi.";
+        valid = false;
+    } else {
+        errorNama.textContent = "";
+    }
+
+    // Validasi Email
+    const email = document.getElementById("email");
+    const errorEmail = document.getElementById("errorEmail");
+    const emailPattern = /^[^ ]+@gmail\.com$/i;
+
+    if (!emailPattern.test(email.value)) {
+        errorEmail.textContent = "Email harus @gmail.com dan format benar.";
+        valid = false;
+    } else {
+        errorEmail.textContent = "";
+    }
+
+    // Validasi Kategori
+    const kategori = document.getElementById("kategori");
+    const errorKategori = document.getElementById("errorKategori");
+
+    if (kategori.value === "") {
+        errorKategori.textContent = "Pilih salah satu kategori.";
+        valid = false;
+    } else {
+        errorKategori.textContent = "";
+    }
+
+    // Validasi Pesan
+    const pesan = document.getElementById("pesan");
+    const errorPesan = document.getElementById("errorPesan");
+
+    if (pesan.value.trim().length < 10) {
+        errorPesan.textContent = "Pesan minimal 10 karakter.";
+        valid = false;
+    } else {
+        errorPesan.textContent = "";
+    }
+
+    if (!valid) {
+        event.preventDefault();
+    } else {
+        alert("Pesan berhasil dikirim!");
+        this.reset();
+    }
+});
+
+
+// Realtime (Menampilkan tulisan perintah (warna merah))
+
+// Nama – blur
+document.getElementById("nama").addEventListener("blur", function () {
+    const errorNama = document.getElementById("errorNama");
+    errorNama.textContent = this.value.trim() === "" ? "Nama wajib diisi." : "";
+});
+
+// Email – input realtime
+document.getElementById("email").addEventListener("input", function () {
+    const errorEmail = document.getElementById("errorEmail");
+    const emailPattern = /^[^ ]+@gmail\.com$/i;
+
+    if (!emailPattern.test(this.value)) {
+        errorEmail.textContent = "Email harus @gmail.com dan format benar.";
+    } else {
+        errorEmail.textContent = "";
+    }
+});
+
+// Kategori – change
+document.getElementById("kategori").addEventListener("change", function () {
+    const errorKategori = document.getElementById("errorKategori");
+
+    errorKategori.textContent = this.value === "" ? "Pilih salah satu kategori." : "";
+});
+
+// Pesan – input realtime
+document.getElementById("pesan").addEventListener("input", function () {
+    const errorPesan = document.getElementById("errorPesan");
+
+    if (this.value.trim().length < 10) {
+        errorPesan.textContent = "Pesan minimal 10 karakter.";
+    } else {
+        errorPesan.textContent = "";
+    }
+});
+
+
+document.getElementById("langganan").addEventListener("change", function () {
+    if (this.checked) {
+        alert("Terima kasih telah berlangganan newsletter!");
+    }
+});
+
+</script>
+
+</body>
+</html>

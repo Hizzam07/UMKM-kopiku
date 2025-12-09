@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tentang kami - Kopi Nusantara</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <h1>Kopi Nusantara</h1>
+        <nav>
+            <ul>
+                <li><a href="indexkopi.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang kami</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="galeri.html">Galeri</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <h2>Profil usaha kami</h2>
+        <p>Kami berdiri sejak 2015, berkomitmen menghadirkan kopi terbaik langsung dari petani.</p>
+        
+
+        <h3>Produk unggulan:</h3>
+        <div class="kartu-produk">
+        <ul>
+            <li>
+                <strong>Kopi Arabika Gayo</strong><br>
+                <img src="images/Gayo.jpeg" alt="Kopi Arabika Gayo" class="gambar-produk"><br>
+                <p>Kopi khas gayo dengan rasa yang penuh cita rasa</p>
+                <h3>Rating Produk: <span id="hasil-rating"></span></h3>
+            </div>
+            </li>
+            <li>Kopi Robusta</li>
+            <li>Kopi Liberia</li>
+        </ul>
+
+        <h3>Tahapan produksi:</h3>
+        <ol>
+            <li>Pemetikan buah kopi segar</li>
+            <li>Proses sangrai tradisional</li>
+            <li>Pengemasan dan pengiriman</li>
+        </ol>
+        <h3> Layanan Unggulan</h3>
+        <ul id="Layanan-list"></ul>
+
+        <h3>Form Pemesanan</h3>
+        <form onsubmit="return cekForm()">
+            <input type="text" id="namaproduk" placeholder="Nama Produk"><br>
+            <input type="number" id="jumlah" placeholder="Jumlah"><br>
+            <button type="submit">Pesan</button>
+        </form>
+
+
+        <h3>Kunjungi kami:</h3>
+        <p>
+            <a href="https://instagram.com/kopinusantara" target="_blank">
+                instagram Kopi Nusantara
+            </a>
+        </p>
+    </main>
+    <footer>
+        <p>&copy; 2025 Kopi Nusantara.Semua hak dilindungi.</p>
+    </footer>
+    <script>
+        let rating = 4;
+
+        if (rating >= 4.5) {
+            document.getElementById("hasil-rating").textContent = "★★★★★ Sangat Disarankan";
+        } else if (rating >= 3) {
+            document.getElementById("hasil-rating").textContent = "★★★ rekomendasi biasa";
+        } else {
+            document.getElementById("hasil-rating").textContent = "★ Tidak Direkomendasikan";
+        }
+
+        let Layanan = ["Gratis Ongkir", "Bayar Ditempat", "Garansi 30 hari"];
+
+        Layanan.forEach(function (item) {
+            let li = document.createElement("li");
+            li.textContent = item;
+            document.getElementById("Layanan-list").appendChild(li);
+        });
+
+        function cekForm() {
+            let nama = document.getElementById("namaproduk").value;
+            let jumlah = document.getElementById("jumlah").value;
+
+            if(nama === "" || jumlah === "") {
+                alert("Semua kolom wajib diisi.")
+                return false;
+            }
+            if (jumlah <= 0) {
+                alert("Jumlah harus lebih dari 0");
+                return false;
+            }
+            alert("Pemesanan berhasil dikirim");
+            return true;
+        }
+    </script>
+</body>
+
+</html>
